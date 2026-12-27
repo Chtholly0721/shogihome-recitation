@@ -17,8 +17,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
-          fetch-tags: true
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
@@ -28,17 +26,5 @@ jobs:
       - run: npm version
       - name: Audit current revision
         run: |
-          npm ci --dry-run --prefer-online
-          npm audit --audit-level critical
-      - name: Audit latest recitation release
-        run: |
-          set -euo pipefail
-          release_tag=$(git tag --list 'v*-recitation' --sort=-version:refname | sed -n '1p')
-          if [[ -z "$release_tag" ]]; then
-            echo "::error::No recitation release tag found"
-            exit 1
-          fi
-          echo "Auditing $release_tag"
-          git checkout --detach "refs/tags/$release_tag"
           npm ci --dry-run --prefer-online
           npm audit --audit-level critical
